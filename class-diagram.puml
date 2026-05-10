@@ -1,0 +1,217 @@
+@startuml StudyPlanner
+
+' Style settings for better readability
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 80
+skinparam ranksep 100
+skinparam packageStyle rectangle
+skinparam backgroundColor white
+skinparam handwritten false
+
+' Package structure
+package "com.example.studyplanner" {
+    class StudyPlannerApplication {
+        + start(stage: Stage): void
+        + main(args: String[]): void
+    }
+    
+    class Launcher {
+        + main(args: String[]): void
+    }
+}
+
+package "com.example.studyplanner.model" {
+    class StudyPlannerModel {
+        - courses: List<Course>
+        - studySessions: List<StudySession>
+        + getCourses(): List<Course>
+        + addCourse(name: String, instructor: String, creditHours: int): Course
+        + removeCourse(course: Course): void
+        + updateCourse(course: Course): void
+        + addAssignment(course: Course, name: String, description: String, deadline: LocalDateTime, weight: double, type: AssignmentType): Assignment
+        + removeAssignment(course: Course, assignment: Assignment): void
+        + updateGrade(course: Course): void
+        + getStudySessions(): List<StudySession>
+        + addStudySession(course: Course, startTime: LocalDateTime, duration: Duration): StudySession
+        + removeStudySession(session: StudySession): void
+        + getUpcomingAssignments(): List<Assignment>
+        + getOverdueAssignments(): List<Assignment>
+        + getUpcomingStudySessions(): List<StudySession>
+    }
+
+    class Course {
+        - id: String
+        - name: String
+        - instructor: String
+        - grade: double
+        - assignments: List<Assignment>
+        - creditHours: int
+        + getId(): String
+        + getName(): String
+        + getInstructor(): String
+        + getGrade(): double
+        + getAssignments(): List<Assignment>
+        + getCreditHours(): int
+        + addAssignment(assignment: Assignment): void
+        + removeAssignment(assignment: Assignment): void
+        + calculateGrade(): void
+    }
+
+    class Assignment {
+        - id: String
+        - name: String
+        - description: String
+        - deadline: LocalDateTime
+        - weight: double
+        - score: double
+        - completed: boolean
+        - type: AssignmentType
+        + getId(): String
+        + getName(): String
+        + getDescription(): String
+        + getDeadline(): LocalDateTime
+        + getWeight(): double
+        + getScore(): double
+        + isCompleted(): boolean
+        + setScore(score: double): void
+        + isUpcoming(): boolean
+        + isOverdue(): boolean
+        + getDaysUntilDeadline(): long
+    }
+
+    enum AssignmentType {
+        QUIZ
+        HOMEWORK
+        PROJECT
+        EXAM
+        OTHER
+    }
+
+    class StudySession {
+        - id: String
+        - course: Course
+        - startTime: LocalDateTime
+        - duration: Duration
+        - notes: String
+        - completed: boolean
+        + getId(): String
+        + getCourse(): Course
+        + getStartTime(): LocalDateTime
+        + getDuration(): Duration
+        + getEndTime(): LocalDateTime
+        + getNotes(): String
+        + isCompleted(): boolean
+        + isHappeningNow(): boolean
+        + isUpcoming(): boolean
+    }
+}
+
+package "com.example.studyplanner.controller" {
+    class MainController {
+        - model: StudyPlannerModel
+        - repository: StudyPlannerRepository
+        - courses: ObservableList<Course>
+        - assignments: ObservableList<Assignment>
+        - studySessions: ObservableList<StudySession>
+        + initialize(url: URL, resourceBundle: ResourceBundle): void
+        - setupCustomCellFactories(): void
+        - styleButtons(): void
+        - setupListeners(): void
+        - handleAddCourse(): void
+        - handleEditCourse(): void
+        - handleDeleteCourse(): void
+        - handleAddAssignment(): void
+        - handleEditAssignment(): void
+        - handleDeleteAssignment(): void
+        - handleGenerateSchedule(): void
+    }
+}
+
+package "com.example.studyplanner.ui" {
+    class DashboardComponent {
+        - model: StudyPlannerModel
+        - welcomeLabel: Label
+        - statsGrid: GridPane
+        - coursesSummary: VBox
+        - upcomingAssignments: VBox
+        - todaySessions: VBox
+        - courseDistributionChart: PieChart
+        + DashboardComponent(model: StudyPlannerModel)
+        - createStatsGrid(): GridPane
+        - createCourseDistributionChart(): PieChart
+        - createCoursesSummarySection(): VBox
+        - createUpcomingAssignmentsSection(): VBox
+        - createTodaySessionsSection(): VBox
+        - calculateAverageGrade(): double
+        - getTodaySessions(): List<StudySession>
+    }
+
+    class CourseListCell {
+        - content: HBox
+        - mainContent: VBox
+        - nameLabel: Label
+        - instructorLabel: Label
+        - gradeLabel: Label
+        - creditHoursLabel: Label
+        - gradeProgressBar: ProgressBar
+        + updateItem(course: Course, empty: boolean): void
+    }
+
+    class AssignmentListCell {
+        - content: HBox
+        - mainContent: VBox
+        - nameLabel: Label
+        - typeLabel: Label
+        - deadlineLabel: Label
+        - iconContainer: StackPane
+        - iconBackground: Circle
+        - iconText: Text
+        + updateItem(assignment: Assignment, empty: boolean): void
+    }
+
+    class StudySessionListCell {
+        - content: HBox
+        - mainContent: VBox
+        - courseLabel: Label
+        - timeLabel: Label
+        - durationLabel: Label
+        - statusIndicator: Circle
+        + updateItem(session: StudySession, empty: boolean): void
+    }
+}
+
+package "com.example.studyplanner.dao" {
+    class StudyPlannerRepository {
+        - DATA_FILE: String
+        + loadData(): StudyPlannerModel
+        + saveData(model: StudyPlannerModel): void
+        - createSampleData(): StudyPlannerModel
+    }
+}
+
+' Application relationships
+Launcher --> StudyPlannerApplication : launches
+StudyPlannerApplication --> MainController : initializes
+
+' Core relationships
+StudyPlannerModel "1" *-- "many" Course : manages
+StudyPlannerModel "1" *-- "many" StudySession : schedules
+Course "1" *-- "many" Assignment : contains
+StudySession "1" --> "1" Course : for
+Assignment "1" --> "1" AssignmentType : has
+
+' UI relationships
+MainController --> StudyPlannerModel : manages
+MainController --> StudyPlannerRepository : persists
+MainController --> DashboardComponent : creates
+MainController --> CourseListCell : creates
+MainController --> AssignmentListCell : creates
+MainController --> StudySessionListCell : creates
+
+DashboardComponent --> StudyPlannerModel : displays
+CourseListCell --> Course : displays
+AssignmentListCell --> Assignment : displays
+StudySessionListCell --> StudySession : displays
+
+@enduml 

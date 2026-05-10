@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+
+
+<BorderPane fx:id="mainPane" prefHeight="800.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/17" 
+           xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.studyplanner.controller.MainController">
+    <top>
+        <VBox alignment="CENTER" spacing="10.0" styleClass="header">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            <Label text="Study Planner" textAlignment="CENTER" styleClass="header-title">
+                <font>
+                    <Font name="System Bold" size="24.0" />
+                </font>
+            </Label>
+            <Label text="Organize your courses, assignments, and study schedule" textAlignment="CENTER" styleClass="header-subtitle">
+                <font>
+                    <Font size="14.0" />
+                </font>
+            </Label>
+        </VBox>
+    </top>
+    <center>
+        <TabPane fx:id="tabPane" prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+            <Tab text="Dashboard">
+                <ScrollPane fitToWidth="true" fitToHeight="true">
+                    <VBox spacing="20.0">
+                        <padding>
+                            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                        </padding>
+                        <VBox fx:id="dashboardContainer" spacing="20.0">
+                            <padding>
+                                <Insets bottom="20.0" left="0.0" right="0.0" top="0.0" />
+                            </padding>
+                        </VBox>
+                        <HBox spacing="20.0">
+                            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                                <ListView fx:id="upcomingAssignmentsList" prefHeight="300.0" VBox.vgrow="ALWAYS" />
+                            </VBox>
+                            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                                <ListView fx:id="todayStudySessionsList" prefHeight="300.0" VBox.vgrow="ALWAYS" />
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+            <Tab text="Courses">
+                <HBox spacing="20.0">
+                    <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                    </padding>
+                    <VBox spacing="15.0" HBox.hgrow="ALWAYS">
+                        <Label text="Course List" styleClass="label-heading" />
+                        <ListView fx:id="courseListView" prefHeight="500.0" VBox.vgrow="ALWAYS" />
+                    </VBox>
+                    <VBox spacing="15.0" prefWidth="350.0" styleClass="card">
+                        <padding>
+                            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                        </padding>
+                        <Label text="Course Details" styleClass="card-title" />
+                        <GridPane vgap="15.0" hgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="120.0" />
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                                <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                                <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                            </rowConstraints>
+                            <Label text="Course Name:" GridPane.rowIndex="0" />
+                            <Label text="Instructor:" GridPane.rowIndex="1" />
+                            <Label text="Credit Hours:" GridPane.rowIndex="2" />
+                            <TextField fx:id="courseNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                            <TextField fx:id="instructorField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            <TextField fx:id="creditHoursField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        </GridPane>
+                        <HBox spacing="10.0" alignment="CENTER" style="-fx-padding: 15 0 0 0;">
+                            <Button fx:id="addCourseButton" text="Add Course" onAction="#handleAddCourse" prefWidth="110.0" />
+                            <Button fx:id="editCourseButton" text="Edit Course" onAction="#handleEditCourse" prefWidth="110.0" />
+                            <Button fx:id="deleteCourseButton" text="Delete Course" onAction="#handleDeleteCourse" prefWidth="110.0" />
+                        </HBox>
+                    </VBox>
+                </HBox>
+            </Tab>
+            <Tab text="Assignments">
+                <ScrollPane fitToWidth="true" fitToHeight="true">
+                    <VBox spacing="20.0">
+                        <padding>
+                            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                        </padding>
+                        <HBox spacing="15.0" alignment="CENTER_LEFT">
+                            <Label text="Select Course:" styleClass="label-subheading" />
+                            <ComboBox fx:id="assignmentCourseComboBox" prefWidth="300.0" maxWidth="300.0" styleClass="course-combo-box" promptText="Select a course" />
+                            <HBox.margin>
+                                <Insets top="5.0" bottom="5.0" />
+                            </HBox.margin>
+                        </HBox>
+                        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                            <VBox spacing="15.0" HBox.hgrow="ALWAYS" minWidth="250.0">
+                                <Label text="Assignment List" styleClass="label-heading" />
+                                <ListView fx:id="assignmentListView" prefHeight="530.0" VBox.vgrow="ALWAYS" />
+                            </VBox>
+                            <VBox spacing="15.0" HBox.hgrow="NEVER" prefWidth="450.0" minWidth="450.0" styleClass="card">
+                                <padding>
+                                    <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                </padding>
+                                <Label text="Assignment Details" styleClass="card-title" />
+                                <GridPane vgap="10.0" hgap="10.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints hgrow="NEVER" minWidth="100.0" prefWidth="120.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" prefWidth="300.0" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints minHeight="30.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="30.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="80.0" prefHeight="80.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="30.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="30.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="30.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="30.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    </rowConstraints>
+                                    <Label text="Name:" GridPane.rowIndex="0" GridPane.valignment="CENTER" />
+                                    <Label text="Type:" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+                                    <Label text="Description:" GridPane.rowIndex="2" GridPane.valignment="TOP">
+                                        <GridPane.margin>
+                                            <Insets top="5.0" />
+                                        </GridPane.margin>
+                                    </Label>
+                                    <Label text="Deadline:" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
+                                    <Label text="Weight (%):" GridPane.rowIndex="4" GridPane.valignment="CENTER" />
+                                    <Label text="Score (%):" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
+                                    <Label text="Completed:" GridPane.rowIndex="6" GridPane.valignment="CENTER" />
+                                    <TextField fx:id="assignmentNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="assignmentTypeComboBox" promptText="Select type" prefWidth="200.0" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.hgrow="ALWAYS" />
+                                    <TextArea fx:id="assignmentDescriptionArea" prefHeight="80.0" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <DatePicker fx:id="assignmentDatePicker" prefWidth="200.0" maxWidth="Infinity" promptText="Select a date" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <TextField fx:id="assignmentWeightField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <TextField fx:id="assignmentScoreField" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <CheckBox fx:id="assignmentCompletedCheckBox" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                </GridPane>
+                                <HBox spacing="10.0" alignment="CENTER" style="-fx-padding: 15 0 0 0;">
+                                    <Button fx:id="addAssignmentButton" text="Add Assignment" onAction="#handleAddAssignment" prefWidth="135.0" />
+                                    <Button fx:id="editAssignmentButton" text="Edit Assignment" onAction="#handleEditAssignment" prefWidth="135.0" />
+                                    <Button fx:id="deleteAssignmentButton" text="Delete Assignment" onAction="#handleDeleteAssignment" prefWidth="135.0" />
+                                </HBox>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+            <Tab text="Schedule">
+                <ScrollPane fitToWidth="true" fitToHeight="true">
+                    <VBox spacing="20.0">
+                        <padding>
+                            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                        </padding>
+                        <VBox spacing="15.0" styleClass="card">
+                            <padding>
+                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                            </padding>
+                            <Label text="Generate Study Schedule" styleClass="card-title" />
+                            <HBox spacing="15.0" alignment="CENTER_LEFT">
+                                <Label text="Start Date:" />
+                                <DatePicker fx:id="scheduleStartDatePicker" prefWidth="200.0" promptText="Select a start date" />
+                                <Label text="Days Ahead:" />
+                                <TextField fx:id="scheduleDaysAheadField" prefWidth="70.0" text="7" />
+                                <Label text="Hours Per Day:" />
+                                <TextField fx:id="scheduleHoursPerDayField" prefWidth="70.0" text="4" />
+                                <Button fx:id="generateScheduleButton" text="Generate Schedule" onAction="#handleGenerateSchedule" />
+                            </HBox>
+                        </VBox>
+                        <VBox spacing="15.0" VBox.vgrow="ALWAYS">
+                            <Label text="Study Sessions" styleClass="label-heading" />
+                            <ListView fx:id="studySessionListView" prefHeight="500.0" VBox.vgrow="ALWAYS" />
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+        </TabPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER" styleClass="card">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+            <Label text="Study Planner Application - Created to help you succeed!" />
+        </HBox>
+    </bottom>
+</BorderPane> 

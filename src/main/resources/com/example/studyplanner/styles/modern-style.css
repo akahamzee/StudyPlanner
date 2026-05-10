@@ -1,0 +1,493 @@
+/* Application-wide styles */
+
+.root {
+    -fx-font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    -fx-font-size: 13px;
+    
+    /* Main color palette */
+    -primary-color: #5729ff;
+    -primary-light: #5393ff;
+    -primary-dark: #0061cb;
+    -secondary-color: #26a69a;
+    -secondary-light: #64d8cb;
+    -secondary-dark: #00766c;
+    -warning-color: #ff0066;
+    -error-color: #f44336;
+    -success-color: #023902;
+    -background-color: #faf8f9;
+    -card-color: white;
+    -text-primary: #212121;
+    -text-secondary: #757575;
+    
+    -fx-background-color: -background-color;
+}
+
+/* Top header style */
+.header {
+    -fx-background-color: -primary-color;
+    -fx-padding: 15 15 15 15;
+}
+
+.header-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.header-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+    -fx-opacity: 0.9;
+}
+
+/* Tab styles */
+.tab-pane {
+    -fx-tab-min-width: 120px;
+    -fx-tab-max-width: 120px;
+    -fx-tab-min-height: 36px;
+}
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: -background-color;
+    -fx-border-color: transparent transparent #e0e0e0 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tab {
+    -fx-background-color: transparent;
+    -fx-padding: 5 15;
+}
+
+.tab .tab-label {
+    -fx-text-fill: -text-secondary;
+    -fx-font-weight: normal;
+}
+
+.tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0 #e0e0e0 white #e0e0e0;
+    -fx-border-width: 1 1 0 1;
+    -fx-border-radius: 3 3 0 0;
+}
+
+.tab:selected .tab-label {
+    -fx-text-fill: -primary-color;
+    -fx-font-weight: bold;
+}
+
+/* Card styling */
+.card {
+    -fx-background-color: -card-color;
+    -fx-background-radius: 8;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 3);
+}
+
+.card-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
+    -fx-padding: 0 0 10 0;
+}
+
+/* List views styling */
+.list-view {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 5;
+}
+
+.list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 8 5;
+    -fx-border-color: transparent transparent #f0f0f0 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.list-view .list-cell:hover {
+    -fx-background-color: #f5f5f5;
+}
+
+.list-view .list-cell:selected {
+    -fx-background-color: derive(-primary-light, 90%);
+    -fx-text-fill: -primary-dark;
+}
+
+/* Label styles */
+.label-heading {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
+}
+
+.label-subheading {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-secondary;
+}
+
+/* Button styles */
+.button {
+    -fx-background-color: -primary-color;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 15;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -primary-light;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 5, 0, 0, 1);
+}
+
+.button:pressed {
+    -fx-background-color: -primary-dark;
+}
+
+.button-secondary {
+    -fx-background-color: -secondary-color;
+}
+
+.button-secondary:hover {
+    -fx-background-color: -secondary-light;
+}
+
+.button-secondary:pressed {
+    -fx-background-color: -secondary-dark;
+}
+
+.button-danger {
+    -fx-background-color: -error-color;
+}
+
+.button-danger:hover {
+    -fx-background-color: derive(-error-color, 10%);
+}
+
+/* Form input styles */
+.text-field, .text-area, .combo-box, .date-picker {
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 4;
+    -fx-padding: 8;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: -primary-color;
+    -fx-effect: dropshadow(gaussian, rgba(41, 121, 255, 0.2), 5, 0, 0, 0);
+}
+
+/* Dashboard title */
+.dashboard-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -primary-color;
+    -fx-padding: 0 0 10 0;
+}
+
+/* Dashboard styling */
+.dashboard-card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 8, 0, 0, 2);
+}
+
+.dashboard-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 10, 0, 0, 3);
+}
+
+.dashboard-card .label {
+    -fx-text-fill: -text-primary;
+}
+
+.dashboard-card .header-title {
+    -fx-text-fill: -primary-color;
+    -fx-font-size: 20px;
+}
+
+/* Upcoming deadlines and priority indicators */
+.priority-high {
+    -fx-background-color: derive(-error-color, 90%);
+    -fx-border-color: -error-color;
+    -fx-border-width: 0 0 0 4;
+}
+
+.priority-medium {
+    -fx-background-color: derive(-warning-color, 90%);
+    -fx-border-color: -warning-color;
+    -fx-border-width: 0 0 0 4;
+}
+
+.priority-low {
+    -fx-background-color: derive(-success-color, 90%);
+    -fx-border-color: -success-color;
+    -fx-border-width: 0 0 0 4;
+}
+
+/* Grade indicators */
+.grade-a {
+    -fx-text-fill: -success-color;
+    -fx-font-weight: bold;
+}
+
+.grade-b {
+    -fx-text-fill: #4CAF50;
+    -fx-font-weight: bold;
+}
+
+.grade-c {
+    -fx-text-fill: -warning-color;
+    -fx-font-weight: bold;
+}
+
+.grade-d, .grade-f {
+    -fx-text-fill: -error-color;
+    -fx-font-weight: bold;
+}
+
+/* Status badges */
+.badge {
+    -fx-background-radius: 100;
+    -fx-padding: 3 8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-primary {
+    -fx-background-color: -primary-color;
+    -fx-text-fill: white;
+}
+
+.badge-success {
+    -fx-background-color: -success-color;
+    -fx-text-fill: white;
+}
+
+.badge-warning {
+    -fx-background-color: -warning-color;
+    -fx-text-fill: white;
+}
+
+.badge-danger {
+    -fx-background-color: -error-color;
+    -fx-text-fill: white;
+}
+
+/* Icon styling */
+.icon {
+    -fx-fill: -text-secondary;
+}
+
+.icon-primary {
+    -fx-fill: -primary-color;
+}
+
+.icon-secondary {
+    -fx-fill: -secondary-color;
+}
+
+.icon-success {
+    -fx-fill: -success-color;
+}
+
+.icon-warning {
+    -fx-fill: -warning-color;
+}
+
+.icon-danger {
+    -fx-fill: -error-color;
+}
+
+/* Progress bars */
+.progress-bar {
+    -fx-background-color: #f5f5f5;
+    -fx-background-radius: 2;
+}
+
+.progress-bar .bar {
+    -fx-background-color: -primary-color;
+    -fx-background-radius: 2;
+}
+
+.progress-bar-success .bar {
+    -fx-background-color: -success-color;
+}
+
+.progress-bar-warning .bar {
+    -fx-background-color: -warning-color;
+}
+
+.progress-bar-danger .bar {
+    -fx-background-color: -error-color;
+}
+
+/* Calendar view */
+.calendar-cell {
+    -fx-background-color: white;
+    -fx-border-color: #f0f0f0;
+    -fx-padding: 5;
+}
+
+.calendar-cell-today {
+    -fx-background-color: derive(-primary-color, 90%);
+    -fx-border-color: -primary-color;
+}
+
+.calendar-event {
+    -fx-background-color: -primary-light;
+    -fx-background-radius: 3;
+    -fx-padding: 3 5;
+    -fx-text-fill: white;
+}
+
+/* Stat values */
+.stat-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -primary-color;
+}
+
+/* Dialog styling */
+.dialog-pane {
+    -fx-background-color: -card-color;
+    -fx-padding: 15;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: -primary-color;
+    -fx-padding: 10;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .content {
+    -fx-padding: 15;
+    -fx-font-size: 14px;
+    -fx-text-fill: -text-primary;
+}
+
+.dialog-pane .button-bar .button {
+    -fx-padding: 8 20;
+    -fx-min-width: 100;
+}
+
+/* ComboBox styling for better visibility */
+.combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 4;
+}
+
+.combo-box:hover {
+    -fx-border-color: -primary-light;
+}
+
+.combo-box:focused {
+    -fx-border-color: -primary-color;
+    -fx-background-color: white;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: -primary-color;
+    -fx-background-radius: 0 4 4 0;
+}
+
+.combo-box .arrow-button .arrow {
+    -fx-background-color: white;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 8, 0, 0, 3);
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: -text-primary;
+    -fx-padding: 8 12;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: derive(-primary-light, 90%);
+}
+
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -primary-color;
+    -fx-text-fill: white;
+}
+
+/* DatePicker styling */
+.date-picker {
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 4;
+}
+
+.date-picker:hover {
+    -fx-border-color: -primary-light;
+}
+
+.date-picker:focused {
+    -fx-border-color: -primary-color;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: -primary-color;
+    -fx-background-radius: 0 4 4 0;
+}
+
+.date-picker .arrow-button .arrow {
+    -fx-background-color: white;
+}
+
+.date-picker-popup {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 8, 0, 0, 3);
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: -primary-color;
+}
+
+.date-picker-popup .month-year-pane .label {
+    -fx-text-fill: white;
+}
+
+.date-picker-popup .week-number-cell {
+    -fx-text-fill: -text-secondary;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: white;
+    -fx-text-fill: -text-primary;
+    -fx-border-color: transparent;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: derive(-primary-light, 90%);
+}
+
+.date-picker-popup .day-cell.selected {
+    -fx-background-color: -primary-color;
+    -fx-text-fill: white;
+}
+
+.date-picker-popup .previous-month,
+.date-picker-popup .next-month {
+    -fx-text-fill: -text-secondary;
+}
+
+/* Custom class for course combo box */
+.course-combo-box {
+    -fx-font-weight: bold;
+} 
